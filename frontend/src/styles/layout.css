@@ -1,0 +1,562 @@
+/* ==========================================================================
+   Cockpit Layout & Shell Styles
+   ========================================================================== */
+
+.cockpit-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-canvas);
+  overflow: hidden;
+}
+
+.cockpit-workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Header Navigation Bar
+   -------------------------------------------------------------------------- */
+.cockpit-header {
+  height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+  z-index: 20;
+}
+
+.header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+}
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.header-badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-hover);
+  letter-spacing: 0.02em;
+}
+
+.header-brand-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.header-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-model-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  font-size: 11px;
+}
+
+.header-model-select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.header-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  font-size: 11px;
+}
+
+.header-trace-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  color: #cbd5e1;
+  border: 1px solid var(--border-hover);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Operations Desk (Left Panel)
+   -------------------------------------------------------------------------- */
+.run-panel {
+  width: 340px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+  overflow: hidden;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.run-panel-header {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+}
+
+.run-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.run-panel-status-pill {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-running {
+  background: var(--accent-blue-subtle);
+  color: var(--accent-blue);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.status-success {
+  background: var(--accent-emerald-subtle);
+  color: var(--accent-emerald);
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+.status-idle {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.status-error {
+  background: var(--accent-rose-subtle);
+  color: var(--accent-rose);
+  border-color: rgba(225, 29, 72, 0.3);
+}
+
+.run-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-label-row {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Incident Scenario Cards */
+.scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.scenario-card {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.scenario-card:hover:not(.disabled) {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.scenario-card.active {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.scenario-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scenario-id-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scenario-id {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+}
+
+.scenario-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.scenario-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.scenario-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Directive Textarea & Buttons */
+.directive-textarea {
+  width: 100%;
+  border-radius: 6px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 11px;
+  padding: 8px 10px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.45;
+  transition: border-color 0.15s ease;
+}
+
+.directive-textarea:focus {
+  border-color: var(--border-focus);
+}
+
+.directive-button-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.btn-execute {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: var(--accent-blue);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+
+.btn-execute:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-execute:disabled {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-icon-secondary {
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btn-icon-secondary:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* Agent Swarm Directory in Left Panel */
+.agent-directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.agent-dir-card {
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.agent-dir-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.agent-dir-card.selected {
+  background: var(--bg-card-hover);
+  border-color: var(--border-focus);
+}
+
+.agent-dir-icon-box {
+  padding: 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-dir-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.agent-dir-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-dir-role {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.agent-dir-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Realtime Execution Trace Drawer (Bottom)
+   -------------------------------------------------------------------------- */
+.trace-drawer {
+  position: relative;
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.trace-drawer.is-dragging {
+  user-select: none;
+}
+
+/* Draggable Top Splitter for Trace Drawer */
+.trace-resizer {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: row-resize;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.trace-resizer:hover,
+.trace-resizer.dragging {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.trace-resizer-grip {
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+  transition: all 0.15s ease;
+}
+
+.trace-resizer:hover .trace-resizer-grip,
+.trace-resizer.dragging .trace-resizer-grip {
+  width: 72px;
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.trace-drawer-header {
+  height: 34px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-subtle);
+  user-select: none;
+  background: var(--bg-surface);
+}
+
+.trace-event-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.trace-header-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.trace-header-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.trace-drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trace-drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trace-entry-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #8291a5;
+}
+
+.trace-entry-row:nth-child(even) {
+  background: var(--bg-surface);
+}
+
+.trace-entry-row.completed {
+  color: var(--text-primary);
+}

@@ -1,0 +1,49 @@
+services:
+  agentswarm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agentswarm:latest
+    ports:
+      - "8006:8006"
+    environment:
+      COCKPIT_HOST: "0.0.0.0"
+      COCKPIT_PORT: "8006"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-gpt-oss:120b-cloud}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  agentswarm-with-ollama:
+    profiles: ["ollama"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agentswarm:latest
+    ports:
+      - "8006:8006"
+    environment:
+      COCKPIT_HOST: "0.0.0.0"
+      COCKPIT_PORT: "8006"
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen3.5:9b}"
+    depends_on:
+      - ollama
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama:

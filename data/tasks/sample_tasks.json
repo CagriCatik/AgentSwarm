@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "TSK-101",
+    "title": "Investigate High Latency in Auth Service",
+    "category": "Incident Response",
+    "priority": "HIGH",
+    "description": "Auth service reports p99 latency spike to 480ms and error rate of 4.85%. Diagnose telemetry, retrieve incident playbook, execute scale-out or mitigation, and perform audit check.",
+    "target_service": "auth-service"
+  },
+  {
+    "task_id": "TSK-102",
+    "title": "Verify Data Governance & PII Masking Compliance",
+    "category": "Security Audit",
+    "priority": "MEDIUM",
+    "description": "Audit system logs and pipeline configuration against ISO/IEC 27001 data governance standard.",
+    "target_service": "data-pipeline"
+  },
+  {
+    "task_id": "TSK-103",
+    "title": "Execute Automated Canary Rollout Verification",
+    "category": "Deployment",
+    "priority": "NORMAL",
+    "description": "Evaluate canary health metrics for api-gateway v2.4.1 release against deployment guidelines.",
+    "target_service": "api-gateway"
+  }
+]

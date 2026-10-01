@@ -1,0 +1,48 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "prod-eu-west-1",
+      "region": "eu-central-1",
+      "services": [
+        {
+          "service_name": "api-gateway",
+          "status": "HEALTHY",
+          "cpu_usage_pct": 42.5,
+          "memory_usage_pct": 58.1,
+          "p99_latency_ms": 38,
+          "error_rate_pct": 0.02,
+          "active_instances": 8
+        },
+        {
+          "service_name": "auth-service",
+          "status": "DEGRADED",
+          "cpu_usage_pct": 91.4,
+          "memory_usage_pct": 89.7,
+          "p99_latency_ms": 480,
+          "error_rate_pct": 4.85,
+          "active_instances": 4,
+          "alert": "HIGH_LATENCY_AND_CPU_SPIKE",
+          "anomaly_detected": true
+        },
+        {
+          "service_name": "data-pipeline",
+          "status": "HEALTHY",
+          "cpu_usage_pct": 61.0,
+          "memory_usage_pct": 64.2,
+          "p99_latency_ms": 115,
+          "error_rate_pct": 0.01,
+          "active_instances": 6
+        },
+        {
+          "service_name": "notification-worker",
+          "status": "HEALTHY",
+          "cpu_usage_pct": 28.3,
+          "memory_usage_pct": 34.0,
+          "p99_latency_ms": 52,
+          "error_rate_pct": 0.00,
+          "active_instances": 3
+        }
+      ]
+    }
+  ]
+}

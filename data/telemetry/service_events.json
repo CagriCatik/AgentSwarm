@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "EVT-9001",
+    "service": "auth-service",
+    "timestamp": "2026-10-01T14:10:00Z",
+    "severity": "WARNING",
+    "event_type": "CPU_THRESHOLD_EXCEEDED",
+    "message": "CPU utilization exceeded 85% for sustained 5 minute window"
+  },
+  {
+    "event_id": "EVT-9002",
+    "service": "auth-service",
+    "timestamp": "2026-10-01T14:14:22Z",
+    "severity": "CRITICAL",
+    "event_type": "LATENCY_BREACH",
+    "message": "p99 latency crossed 450ms SLA boundary (480ms observed)"
+  },
+  {
+    "event_id": "EVT-9003",
+    "service": "api-gateway",
+    "timestamp": "2026-10-01T14:14:30Z",
+    "severity": "WARNING",
+    "event_type": "UPSTREAM_CIRCUIT_TRIP_CANDIDATE",
+    "message": "Upstream error responses from auth-service reached 4.8%"
+  }
+]
