@@ -1,0 +1,9 @@
+{
+  "overall_severity": "critical",
+  "root_cause": "unconfirmed",
+  "services": [
+    {"service":"checkout","severity":"critical","error_rate_pct":6.2,"p99_latency_ms":1300.0,"evidence_id":"telemetry:checkout:001"},
+    {"service":"inventory","severity":"healthy","error_rate_pct":0.2,"p99_latency_ms":150.0,"evidence_id":"telemetry:inventory:001"},
+    {"service":"knowledge","severity":"degraded","error_rate_pct":2.1,"p99_latency_ms":450.0,"evidence_id":"telemetry:knowledge:001"}
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"service":"checkout","error_rate_pct":6.2,"p99_latency_ms":1300,"evidence_id":"telemetry:checkout:001"},
+  {"service":"inventory","error_rate_pct":0.2,"p99_latency_ms":150,"evidence_id":"telemetry:inventory:001"},
+  {"service":"knowledge","error_rate_pct":2.1,"p99_latency_ms":450,"evidence_id":"telemetry:knowledge:001"}
+]
